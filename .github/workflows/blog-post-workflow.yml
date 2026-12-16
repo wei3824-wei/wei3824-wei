@@ -20,6 +20,7 @@ jobs:
       - name: Fetch Tistory RSS and update README
         run: |
           python3 - << 'EOF'
+          import html
           import re
           import urllib.request
           import xml.etree.ElementTree as ET
@@ -40,12 +41,14 @@ jobs:
               xml_data = resp.read()
 
           root = ET.fromstring(xml_data)
-          items = root.findall("./channel/item")[:MAX_POSTS]
+          all_items = root.findall("./channel/item")
 
           lines = []
-          for item in items:
-              title = (item.findtext("title") or "").strip()
+          for item in all_items:
               link = (item.findtext("link") or "").strip()
+              if "/pages/" in link:
+                  continue
+              title = html.unescape((item.findtext("title") or "").strip())
               pub = (item.findtext("pubDate") or "").strip()
               date_str = ""
               if pub:
@@ -58,6 +61,8 @@ jobs:
                   lines.append(f"- [{safe_title}]({link}) ({date_str})")
               else:
                   lines.append(f"- [{safe_title}]({link})")
+              if len(lines) >= MAX_POSTS:
+                  break
 
           start_tag = "<!-- BLOG-POST-LIST:START -->"
           end_tag = "<!-- BLOG-POST-LIST:END -->"
