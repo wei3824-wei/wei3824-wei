@@ -1,16 +1,16 @@
-## Hi there 👋
+### 안녕하세요, 인프라 엔지니어입니다 👋                               
 
-<!--
-**wei3824-wei/wei3824-wei** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+리눅스(`Linux`), 가상화(`Proxmox`), 컨테이너(`Docker`),                
+모니터링(`Zabbix`), 클라우드(`NCP`) 실무 트러블슈팅과 운영 노하우를    
+기록하고 있습니다.                                                     
 
-Here are some ideas to get you started:
+- 📝 **Tech Blog**: [비전공 인프라엔지니어                             
+살아남기](https://wei3824.tistory.com)                                 
+- 🛠️ **Main Stack**: `Rocky Linux` · `Proxmox VE` · `Docker` · `Zabbix`
+· `Jenkins` · `Naver Cloud Platform`
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+### 📌 Latest Blog Posts                                               
+<!-- BLOG-POST-LIST:START -->
+<!-- BLOG-POST-LIST:END -->
