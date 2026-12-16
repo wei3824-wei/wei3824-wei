@@ -4,7 +4,7 @@
 모니터링(`Zabbix`), 클라우드(`NCP`) 실무 트러블슈팅과 운영 노하우를    
 기록하고 있습니다.                                                     
 
-- 📝 **Tech Blog**: [비전공 인프라엔지니어                             
+- 📝 **Tech Blog**: [비전공 인프라엔지니어
 살아남기](https://wei3824.tistory.com)                                 
 - 🛠️ **Main Stack**: `Rocky Linux` · `Proxmox VE` · `Docker` · `Zabbix`
 · `Jenkins` · `Naver Cloud Platform`
