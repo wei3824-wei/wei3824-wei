@@ -16,9 +16,71 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Pull in Tistory RSS posts
-        uses: gautamkrishnar/blog-post-workflow@v1
-        with:
-          feed_list: "https://wei3824.tistory.com/rss"           
-          max_post_count: 10
-          commit_message: "Update README with latest Tistory posts"
+
+      - name: Fetch Tistory RSS and update README
+        run: |
+          python3 - << 'EOF'
+          import re
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          from email.utils import parsedate_to_datetime
+
+          URL = "https://wei3824.tistory.com/rss"                                              
+          MAX_POSTS = 10
+
+          req = urllib.request.Request(
+              URL,
+              headers={
+                  "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML,    
+                  like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                  "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", 
+                  "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              xml_data = resp.read()
+
+          root = ET.fromstring(xml_data)
+          items = root.findall("./channel/item")[:MAX_POSTS]
+
+          lines = []
+          for item in items:
+              title = (item.findtext("title") or "").strip()
+              link = (item.findtext("link") or "").strip()
+              pub = (item.findtext("pubDate") or "").strip()
+              date_str = ""
+              if pub:
+                  try:
+                      date_str = parsedate_to_datetime(pub).strftime("%Y-%m-%d")
+                  except Exception:
+                      date_str = ""
+              safe_title = title.replace("[", "\\[").replace("]", "\\]")
+              if date_str:
+                  lines.append(f"- [{safe_title}]({link}) ({date_str})")
+              else:
+                  lines.append(f"- [{safe_title}]({link})")
+
+          block = "<!-- BLOG-POST-LIST:START -->\n" + "\n".join(lines) + "\n<!--
+          BLOG-POST-LIST:END -->"
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              readme = f.read()
+
+          updated = re.sub(
+              r"<!-- BLOG-POST-LIST:START -->.*?<!-- BLOG-POST-LIST:END -->",
+              lambda _: block,
+              readme,
+              flags=re.DOTALL,
+          )
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(updated)
+          EOF
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || (git commit -m "Update README with latest Tistory posts"
+          && git push)
