@@ -9,6 +9,7 @@
 
 ### 📌 Latest Blog Posts
 <!-- BLOG-POST-LIST:START -->
+- [\[보안 / 인사이트\] 최근 AI 해킹 사례를 보며 느낀 인프라 엔지니어의 생각: 프롬프트 인젝션·에이전트 권한 탈취 시대, 앞으로 나아가야 할 보안 방향](https://wei3824.tistory.com/entry/ai-hacking-agent-security-infrastructure-defense-direction) (2026-12-16)
 - [\[모니터링\] Zabbix + Slack 실시간 장애 알람 연동 완벽 가이드: Bot Token 설정부터 심각도별 채널 라우팅·오탐 방지까지](https://wei3824.tistory.com/entry/zabbix-slack-realtime-alert-webhook-integration-guide) (2026-12-08)
 - [\[Proxmox / 튜닝\] Proxmox ZFS ARC 메모리 과점유(RAM 50% 이상) 원인과 zfs_arc_max 안전 튜닝 실무 가이드](https://wei3824.tistory.com/entry/proxmox-zfs-arc-memory-limit-tuning-guide) (2026-12-03)
 - [\[Docker / 장애 대응\] Docker 디스크 100% 장애: overlay2·컨테이너 JSON 로그 폭증 원인과 daemon.json 로그 로테이션 세팅](https://wei3824.tistory.com/entry/docker-disk-full-overlay2-json-log-rotation-guide) (2026-12-01)
@@ -18,5 +19,4 @@
 - [\[NCP\] 네이버클라우드 ACG vs NACL 차이(Stateful·Stateless)와 Outbound 임시 포트(Ephemeral Port) 차단 장애 해결](https://wei3824.tistory.com/entry/ncp-vpc-acg-vs-nacl-stateless-ephemeral-port-troubleshooting) (2026-11-21)
 - [\[Linux / 클라우드 에러\] 서버 재구축·IP 재할당 후 SSH 접속 시 'REMOTE HOST IDENTIFICATION HAS CHANGED' 에러 원인과 ssh-keygen 해결법](https://wei3824.tistory.com/entry/ssh-remote-host-identification-has-changed-known-hosts-fix) (2026-11-16)
 - [\[Linux 에러\] 'umount: target is busy' 마운트 해제 안 될 때: lsof·fuser로 점유 프로세스 확인 및 안전하게 언마운트하는 법](https://wei3824.tistory.com/entry/linux-umount-target-is-busy-lsof-fuser-troubleshooting) (2026-11-16)
-- [\[NCP\] 네이버클라우드 Cloud Log Analytics(CLA) 실무: 리눅스 보안·웹 에러 로그 중앙 수집과 Object Storage 자동 백업 아카이빙 구성](https://wei3824.tistory.com/entry/ncp-cloud-log-analytics-linux-log-collection-object-storage-archive) (2026-11-14)
 <!-- BLOG-POST-LIST:END -->
